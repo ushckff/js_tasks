@@ -1,254 +1,184 @@
-// поскольку тема была на объекты/массивы/циклы решал все задачи «по старинке»  без использования методов массивов и коллекций
-
-// все задачи решил спокойно кроме седьмой (поиск объекта по критериям) прям что-то очень тупил, после всех задач вернулся, смог решить давольно быстро, каким то чудом про метки вспомнил, которые никогда не использовал, но тут как раз нужно было на верхний уровень прыгнуть, наверное можно через break реализовать, но в целом если работает, то зачем менять))
+// часть задач было трудновато решить, приходилось гуглить, особенно долго сидел над 2 задачей, решил ее самой последней
 
 // первая
-const countEvenOdd = (nums) => {
-  let even = 0;
-  let odd = 0;
-
-  for (const key of nums) {
-    if (key % 2 == 0) {
-      even += 1;
-    } else {
-      odd += 1;
-    }
-  }
-
-  return {
-    even,
-    odd,
-  };
+const analyzeBookSales1 = (booksArray) => {
+  let result = booksArray.reduce((sum, { price }) => {
+    return (sum += price);
+  }, 0);
+  return result;
 };
 
 // вторая
-const minMax = (nums) => {
-  let min = nums[0];
-  let max = nums[0];
-
-  for (const key of nums) {
-    if (key < min) {
-      min = key;
-    } else if (key > max) {
-      max = key;
+const analyzeBookSales2 = (booksArray) => {
+  const result = booksArray.reduce((acc, book) => {
+    if (book.category in acc) {
+      acc[book.category] += 1;
     } else {
-      continue;
+      acc[book.category] = 1;
     }
-  }
+    return acc;
+  }, {});
 
-  return {
-    min,
-    max,
-  };
+  return Object.entries(result).map(([category, count]) => ({
+    category,
+    count,
+  }));
 };
 
 // третья
-const wordFreq = (words) => {
-  let object = {};
-  for (const key of words) {
-    if (key in object) {
-      object[key] += 1;
-    } else {
-      object[key] = 1;
-    }
-  }
-
-  return object;
+const analyzeBookSales3 = (booksArray) => {
+  return booksArray
+    .sort((a, b) => b.price - a.price)
+    .slice(0, 1)
+    .map(({ title, price }) => {
+      return {
+        title,
+        price,
+      };
+    });
 };
 
 // четвертая
-const filterRange = (nums, min, max) => {
-  const newArray = [];
-  for (const key of nums) {
-    if (key <= max && key >= min) {
-      newArray.push(key);
-    } else {
-      continue;
-    }
-  }
-
-  return newArray;
+const isAge = (people) => {
+  return people.filter((user) => user.age >= 18);
 };
 
 // пятая
-const sumByKey = (items, key) => {
-  let sum = 0;
-
-  for (const item of items) {
-    if (key in item && typeof item[key] === "number") {
-      sum += item[key];
-    }
-  }
-
-  return sum;
+const arrayLength = (arrays) => {
+  return arrays.filter((array) => array.length >= 2);
 };
 
 // шестая
-const manualReverse = (arr) => {
-  const newArray = [];
-
-  for (const item of arr) {
-    newArray.unshift(item);
-  }
-
-  return newArray;
+const reformDates = (dates) => {
+  return dates.map((date) => date.toLocaleDateString());
 };
 
 // седьмая
-const findByCriteria = (items, criteria) => {
-  step: for (const item of items) {
-    for (const crit in criteria) {
-      if (item[crit] !== criteria[crit]) {
-        continue step;
-      }
-    }
-    return item;
-  }
-
-  return null;
+const reformArrays = (arrays) => {
+  return arrays.map((array) => array.toLocaleString());
 };
 
 // восьмая
-const groupBy = (items, key) => {
-  const result = {};
-
-  for (const item of items) {
-    if (item[key] in result) {
-      result[item[key]].push(item);
-    } else {
-      result[item[key]] = [item];
-    }
-  }
-
-  return result;
+const getBooksByGenre = (books, genre) => {
+  return books
+    .filter(({ genres }) => genres.includes(genre))
+    .map(({ title }) => title);
 };
 
 // девятая
-const isPalindrome = (chars) => {
-  for (let i = 0; i < chars.length / 2; i++) {
-    if (chars[i] !== chars[chars.length - 1 - i]) {
-      return false;
-    }
-  }
-
-  return true;
+const reformArrayOfUsers = (people) => {
+  return people
+    .filter(({ age }) => age >= 18)
+    .map(({ name }) => name.toUpperCase());
 };
 
 // десятая
-const compactObject = (obj) => {
-  const newObj = {};
-
-  for (const item in obj) {
-    if (obj[item] !== null && obj[item] !== undefined && obj[item] !== "") {
-      newObj[item] = obj[item];
+const groupSumBy = (items, groupKey, valueKey) => {
+  return items.reduce((acc, item) => {
+    if (item[groupKey] in acc) {
+      acc[item[groupKey]] += item[valueKey];
+    } else {
+      acc[item[groupKey]] = item[valueKey];
     }
-  }
-
-  return newObj;
+    return acc;
+  }, {});
 };
 
 // одиннадцатая
-const intersection = (arr1, arr2) => {
-  const newArray = [];
-
-  for (const item_of_arr1 of arr1) {
-    for (const item_of_arr2 of arr2) {
-      if (item_of_arr1 === item_of_arr2) {
-        newArray.push(item_of_arr1);
-        break;
-      }
-    }
-  }
-
-  return newArray;
+const filter = (students) => {
+  return students
+    .map(({ name, grades }) => {
+      let score =
+        grades.reduce((acc, grade) => (acc += grade), 0) / grades.length;
+      return { name, score };
+    })
+    .filter(({ score }) => score >= 4)
+    .map((student) => student.name);
 };
 
-// двенадцатая
-const letterFrequency = (strings) => {
-  const result = {};
-
-  for (const item of strings) {
-    for (const letter of item) {
-      if (letter in result) {
-        result[letter] += 1;
-      } else {
-        result[letter] = 1;
-      }
+// двеннадцатая
+const tagsSum = (posts) => {
+  let tags = posts.map(({ tags }) => tags).flat();
+  return tags.reduce((acc, tag) => {
+    if (tag in acc) {
+      acc[tag] += 1;
+    } else {
+      acc[tag] = 1;
     }
-  }
+    return acc;
+  }, {});
+};
+
+// тринадцатая
+const movieFilter = (movies) => {
+  return movies
+    .filter((movie) => movie.rating >= 8)
+    .sort((a, b) => a.year - b.year)
+    .map((movie) => movie.title);
+};
+
+// четырнадцатая
+const adminArray = (users) => {
+  return users
+    .filter((user) => user.role === "admin")
+    .map((user) => user.email);
+};
+
+// пятнадцатая
+const groupById = (users) => {
+  let result = {};
+  users.forEach((user) => (result[user.id] = user));
 
   return result;
 };
 
-// тринадцатая
-const sumMatchingKeys = (obj1, obj2) => {
-  const obj = {};
-  for (const item in obj1) {
-    obj[item] = obj1[item];
-  }
-
-  for (const item in obj2) {
-    if (item in obj) {
-      obj[item] += obj2[item];
-    } else {
-      obj[item] = obj2[item];
-    }
-  }
-
-  return obj;
-};
-
-// четырнадцатая
-const removeAll = (arr, value) => {
-  const newArray = [];
-
-  for (const item of arr) {
-    if (item !== value) {
-      newArray.push(item);
-    }
-  }
-
-  return newArray;
-};
-
-// пятнадцатая
-const chunkArray = (arr, size) => {
-  let newArr = [];
-  for (let i = 0; i < arr.length; i += size) {
-    let tempArr = [];
-    if (arr.length - i < size) size = arr.length - i;
-    for (let j = 0; j < size; j++) {
-      tempArr = [...tempArr, arr[i + j]];
-      console.log(tempArr);
-    }
-    newArr = [...newArr, tempArr];
-  }
-
-  return newArr;
-};
-
 // шестнадцатая
-const invertObject = (obj) => {
-  const newObj = {};
-
-  for (const item in obj) {
-    newObj[obj[item]] = item;
-  }
-
-  return newObj;
+const productsFilter = (products) => {
+  return products
+    .filter((product) => product.active)
+    .sort((a, b) => b.price - a.price)
+    .slice(0, 3)
+    .map((product) => product.title);
 };
 
 // семнадцатая
-const indexPositions = (arr) => {
-  const obj = {};
+// Невозможно решить, входные данные дублируются с предыдущей задачей
 
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] in obj) {
-      obj[arr[i]] = [...obj[arr[i]], i];
+// восемнадцатая
+const routeTotals = (routes, minSegments) => {
+  return routes
+    .filter((route) => route.segments.length >= minSegments)
+    .map((route) => {
+      const total = route.segments.reduce(
+        (total, segment) => (total += segment.distance),
+        0
+      );
+      return {
+        id: route.id,
+        total: total,
+      };
+    });
+};
+
+// девятнадцатая
+const allLowStockAreExpensive = (inventory, lowStockThreshold, minPrice) => {
+  return inventory.every(
+    (item) => item.stock < lowStockThreshold && item.price > minPrice
+  );
+};
+
+// двадцатая
+const balanceByType = (tx, typeKey, amountKey) => {
+  let result = tx.reduce((acc, item) => {
+    if (item[typeKey] in acc) {
+      acc[item[typeKey]] += item[amountKey];
     } else {
-      obj[arr[i]] = [i];
+      acc[item[typeKey]] = item[amountKey];
     }
-  }
+    return acc;
+  }, {});
 
-  return obj;
+  result.total = (result.income ?? 0) - (result.expense ?? 0);
+
+  return result;
 };
